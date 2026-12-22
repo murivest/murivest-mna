@@ -42,7 +42,7 @@ export const ORG: Record<string, unknown> = {
   url: SITE + "/",
   slogan: "Transactions, run properly.",
   description:
-    "Independent M&A boutique managing control transactions on the sell-side and buy-side: mergers and acquisitions, buy-outs, divestitures and spin-offs, joint ventures, public-private partnerships and transaction support. Senior-led, mandate-based, NDA-first, conflict-free.",
+    "Independent M&A boutique managing control transactions on the sell-side and buy-side: mergers and acquisitions, buy-outs, divestitures and spin-offs, joint ventures, public-private partnerships and transaction support. Research publisher of the Capital Threshold Monitor and Market Intelligence tracker. Senior-led, mandate-based, NDA-first, conflict-free.",
   knowsAbout: [
     "Sell-side M&A",
     "Buy-side M&A",
@@ -52,6 +52,8 @@ export const ORG: Record<string, unknown> = {
     "Public-private partnerships",
     "Transaction support",
     "Regulatory capital consolidation",
+    "M&A deal tracking",
+    "IPO market intelligence",
   ],
 };
 
@@ -62,7 +64,7 @@ export const SERVICE_SCHEMA: Record<string, unknown> = {
   serviceType: "M&A execution",
   name: "M&A execution services",
   provider: { "@type": "Organization", name: LEGAL_NAME, url: SITE + "/" },
-  areaServed: "Cross-border",
+  areaServed: "Cross-border, with a core focus on Africa",
   description:
     "Sell-side and buy-side M&A execution, buy-outs, divestitures and spin-offs, joint ventures, public-private partnerships and transaction support, run by one senior team from diagnosis to completion.",
   hasOfferCatalog: {

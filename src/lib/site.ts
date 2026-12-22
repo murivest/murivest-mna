@@ -13,10 +13,11 @@ export const POSITIONING = "Transactions, run properly.";
 /** Supporting line. */
 export const SUPPORTING = "We hold the process. You hold the outcome.";
 
-/** Primary navigation: six items, board-scannable in one pass. */
+/** Primary navigation: seven items, board-scannable in one pass. */
 export const NAV: ReadonlyArray<readonly [string, string]> = [
   ["What We Do", "/what-we-do"],
   ["Sectors", "/sectors"],
+  ["Market Intelligence", "/market-intelligence"],
   ["Capital Thresholds", "/capital-thresholds"],
   ["Process", "/process"],
   ["Insights", "/insights"],
@@ -44,6 +45,13 @@ export const MENU_LINKS: ReadonlyArray<readonly [string, string]> = [
   [CTA_NDA.label, CTA_NDA.href],
   ["Confidentiality, Conflicts & Scope", "/confidentiality"],
   ["Legal, Privacy & Terms", "/legal"],
+];
+
+/** Public research and intelligence routes used in navigation and schema. */
+export const INTELLIGENCE_LINKS: ReadonlyArray<readonly [string, string]> = [
+  ["Market Intelligence", "/market-intelligence"],
+  ["Capital Threshold Monitor", "/capital-thresholds"],
+  ["Insights & Research", "/insights"],
 ];
 
 /** Rendered pixel dimensions of every image used on the site. */

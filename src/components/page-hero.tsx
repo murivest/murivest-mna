@@ -1,7 +1,7 @@
 /** Page hero: kicker + title + supporting copy + optional CTAs + framed photo.
- *  `variant="home"` uses the large hero classes; inner pages use page classes.
- *  The image uses next/image with priority, which sets fetch priority and
- *  reserves space (no layout shift). */
+ *  `variant="home"` uses the large editorial hero; inner pages use the split
+ *  page-hero. The image uses next/image with priority, which sets fetch
+ *  priority and reserves space (no layout shift). */
 import Image from "next/image";
 import Link from "next/link";
 import { IMG_ALT, IMG_DIMS } from "../lib/site";
@@ -19,31 +19,40 @@ export interface PageHeroProps {
   title: string;
   sub?: string;
   intro?: string;
+  meta?: string[];
   img: string;
   alt?: string;
   ctas?: HeroCta[];
+  caption?: string;
 }
 
 export default function PageHero({
   variant = "page",
   kicker,
-  kickerClass = "label label--bronze hero-label",
+  kickerClass = "hero-kicker",
   title,
   sub,
   intro,
+  meta,
   img,
   alt,
   ctas,
+  caption,
 }: PageHeroProps) {
   const [w, h] = IMG_DIMS[img] ?? [1344, 768];
   const altText = alt ?? IMG_ALT[img] ?? "Murivest M&A Co. Ltd transaction materials";
 
   return (
-    <section className={variant === "home" ? "hero" : "page-hero"}>
+    <section className={variant === "home" ? "hero hero--home" : "page-hero"}>
       <div className="container">
-        <div className="grid hero-grid">
+        <div className={`grid hero-grid${variant === "home" ? " hero-grid--home" : ""}`}>
           <div className="hero-copy">
-            {kicker ? <p className={`${kickerClass} reveal`}>{kicker}</p> : null}
+            {kicker ? (
+              <p className={`${kickerClass} reveal`}>
+                <span className="kicker-rule" aria-hidden="true" />
+                {kicker}
+              </p>
+            ) : null}
             <h1 className={variant === "home" ? "hero-title reveal" : "page-title reveal"}>{title}</h1>
             {sub ? <p className="hero-subline reveal">{sub}</p> : null}
             {intro ? <p className="page-intro reveal">{intro}</p> : null}
@@ -60,18 +69,26 @@ export default function PageHero({
                 ))}
               </div>
             ) : null}
+            {meta && meta.length > 0 ? (
+              <ul className="hero-meta reveal" aria-label="At a glance">
+                {meta.map((m) => (
+                  <li key={m}>{m}</li>
+                ))}
+              </ul>
+            ) : null}
           </div>
           <div className="hero-photo reveal">
-            <div className="photo-frame">
+            <figure className="photo-frame">
               <Image
                 src={img}
                 alt={altText}
                 width={w}
                 height={h}
                 priority
-                sizes="(min-width: 960px) 50vw, 100vw"
+                sizes="(min-width: 960px) 52vw, 100vw"
               />
-            </div>
+              {caption ? <figcaption className="photo-caption">{caption}</figcaption> : null}
+            </figure>
           </div>
         </div>
       </div>

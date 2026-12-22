@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import PageHero from "../../components/page-hero";
 import CtaBand from "../../components/cta-band";
+import { JsonLd } from "../../components/jsonld";
 import { buildMetadata } from "../../lib/seo";
+import { pageGraph } from "../../lib/schema";
 import { CTA_NDA } from "../../lib/site";
 import Link from "next/link";
 
@@ -70,14 +72,25 @@ const SCOPE: Array<[string, string]> = [
 ];
 
 export default function ConfidentialityPage() {
+  const graph = pageGraph({
+    path: "/confidentiality",
+    name: "Confidentiality, Conflicts and Scope | Murivest M&A Co. Ltd",
+    description:
+      "Nothing moves before the NDA. How Murivest holds confidentiality, checks and discloses conflicts, and defines scope.",
+    type: "WebPage",
+    trail: [["Confidentiality, conflicts and scope", "/confidentiality"]],
+  });
+
   return (
     <>
+      <JsonLd data={graph} />
       <PageHero
         kicker="Confidentiality, conflicts and scope"
         title="Nothing moves before the NDA."
         intro="The three disciplines below are the terms on which the firm works. They are stated plainly because boards should not have to infer them — and because a firm that holds other people's confidential information should be willing to publish its own rules."
         img="/images/mid-term-sheets.webp"
         alt="Stacked term sheets with a bronze paperweight on a dark desk"
+        meta={["Mutual NDA first", "One side only", "Conflicts disclosed in writing"]}
         ctas={[{ label: "Speak with a partner under NDA", href: CTA_NDA.href }]}
       />
 

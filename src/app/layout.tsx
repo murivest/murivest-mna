@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Murivest M&A Co. Ltd runs sell-side and buy-side M&A, buy-outs, divestitures and spin-offs, joint ventures and public-private partnerships for boards that need the process held: senior-led, NDA-first, conflict-free, cross-border.",
+    "Murivest M&A Co. Ltd runs sell-side and buy-side M&A, buy-outs, divestitures and spin-offs, joint ventures and public-private partnerships for boards that need the process held. Senior-led, NDA-first, conflict-free, cross-border. Publisher of the Capital Threshold Monitor and Market Intelligence tracker.",
   robots: { index: true, follow: true },
 };
 

@@ -38,4 +38,12 @@ export const HOME_FAQS: FaqItem[] = [
     q: "How is Murivest M&A Co. Ltd engaged?",
     a: "Through a written engagement letter that sets scope, fees and exclusivity. Every mandate begins with a mutual NDA, and fees follow the mandate rather than any financing.",
   },
+  {
+    q: "Where can boards track recent M&A deals and IPOs?",
+    a: "The Market Intelligence page publishes a sourced tracker of large completed M&A transactions, a deal watch of pending transactions and a global IPO monitor, with values, dates and sources. Data is compiled from public filings, exchange notices, EY, LSEG/Reuters and named press reports. It is not investment advice.",
+  },
+  {
+    q: "What research does Murivest publish?",
+    a: "Market briefings, board playbooks and research papers covering M&A outlook, IPO readiness, how to sell or buy a company, valuation, AI diligence, cross-border regulation, post-merger integration and succession.",
+  },
 ];

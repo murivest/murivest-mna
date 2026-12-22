@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import PageHero from "../../components/page-hero";
 import CtaBand from "../../components/cta-band";
+import { JsonLd } from "../../components/jsonld";
 import { buildMetadata } from "../../lib/seo";
+import { pageGraph } from "../../lib/schema";
 import { CTA } from "../../lib/site";
 
 export const metadata: Metadata = buildMetadata({
@@ -48,16 +50,50 @@ const DISCIPLINES = [
   "Completion and integration",
 ];
 
+const FAQS = [
+  {
+    q: "What makes Murivest different from a larger investment bank?",
+    a: "A senior team runs every mandate from start to finish. There is no handover to a junior team after the pitch, and the firm takes no financing fee. The trade-off is that the firm takes a limited number of mandates at a time.",
+  },
+  {
+    q: "How do you handle conflicts of interest?",
+    a: "The firm acts for one client on one side of a transaction. Conflicts are checked before the first substantive call and disclosed in writing before engagement. Where a conflict cannot be managed, the mandate is declined.",
+  },
+  {
+    q: "Why don't you publish completed deal tombstones?",
+    a: "Mandates are confidential and results belong to the client to announce. The firm publishes evidence of process instead: the process letter, calendar, logs, clearance ledger and completion record. Representative formats on the site are labelled illustrative.",
+  },
+  {
+    q: "How is a mandate priced?",
+    a: "Mandate-based: agreed scope, agreed fee, agreed timetable, in writing before work begins. The fee is an execution fee tied to the mandate, not to any financing or third-party product.",
+  },
+];
+
 export default function WhyMurivestPage() {
+  const graph = pageGraph({
+    path: "/why-murivest",
+    name: "Why Murivest — Senior-Led M&A Execution | Murivest M&A Co. Ltd",
+    description:
+      "One senior team holds the process from diagnosis to completion: mandate-based fees, conflict-checked engagements, NDA-first confidentiality, and evidence of process.",
+    type: "AboutPage",
+    trail: [["Why Murivest", "/why-murivest"]],
+    faqs: FAQS,
+  });
+
   return (
     <>
+      <JsonLd data={graph} />
       <PageHero
         kicker="Why Murivest"
         title="A mandate, held properly."
         intro="Murivest M&A Co. Ltd is an independent M&A boutique. The firm manages control transactions — sell-side and buy-side M&A, buy-outs, divestitures and spin-offs, joint ventures, public-private partnerships — and the transaction support that surrounds them."
         img="/images/hero-firm.webp"
         alt="Executive boardroom with a long table and floor-to-ceiling windows"
-        ctas={[{ label: "Request a confidential board diagnostic", href: CTA.href }]}
+        meta={["One client · one side", "No financing fees", "Partners stay to completion"]}
+        ctas={[
+          { label: "Request a confidential board diagnostic", href: CTA.href },
+          { label: "See how a mandate runs", href: "/process", ghost: true },
+        ]}
       />
 
       {/* The model */}
@@ -230,6 +266,29 @@ export default function WhyMurivestPage() {
                 disclosed without consent. Where the referral carries a conflict, the referring firm
                 hears it before the client does.
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--tint" id="faq" aria-labelledby="why-faq-title">
+        <div className="container">
+          <div className="grid">
+            <div className="col-main">
+              <p className="sec-kicker sec-kicker--bronze reveal">
+                <span className="kicker-rule kicker-rule--bronze" aria-hidden="true" /> Questions and answers
+              </p>
+              <h2 className="reveal" id="why-faq-title">Questions boards ask before they call.</h2>
+            </div>
+            <div className="col-body">
+              <div className="faq">
+                {FAQS.map((f) => (
+                  <div className="faq-item reveal" key={f.q}>
+                    <h3>{f.q}</h3>
+                    <p>{f.a}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

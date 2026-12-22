@@ -7,6 +7,7 @@ const ROUTES = [
   "/",
   "/what-we-do",
   "/sectors",
+  "/market-intelligence",
   "/capital-thresholds",
   "/process",
   "/why-murivest",
@@ -20,15 +21,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...ROUTES.map((path) => ({
       url: SITE + path,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: path === "/" ? 1 : 0.8,
+      lastModified: new Date("2026-12-22"),
+      changeFrequency: path === "/market-intelligence" || path === "/insights" ? ("weekly" as const) : ("monthly" as const),
+      priority: path === "/" ? 1 : path === "/market-intelligence" || path === "/insights" ? 0.9 : 0.8,
     })),
     ...ARTICLES.map((a) => ({
       url: SITE + "/research/" + a.slug,
       lastModified: new Date(a.date),
-      changeFrequency: "yearly" as const,
-      priority: 0.7,
+      changeFrequency: "monthly" as const,
+      priority: a.featured ? 0.85 : 0.75,
     })),
   ];
 }

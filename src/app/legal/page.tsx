@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import PageHero from "../../components/page-hero";
+import { JsonLd } from "../../components/jsonld";
 import { buildMetadata } from "../../lib/seo";
+import { pageGraph } from "../../lib/schema";
 import { LEGAL_NAME } from "../../lib/site";
 import Link from "next/link";
 
@@ -12,14 +14,25 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function LegalPage() {
+  const graph = pageGraph({
+    path: "/legal",
+    name: "Legal, Privacy and Terms | Murivest M&A Co. Ltd",
+    description:
+      "Confidentiality and NDA-first process, conflict policy and disclosure, scope of services, privacy and cookies, regulatory disclaimer and limitation of liability.",
+    type: "WebPage",
+    trail: [["Legal, privacy and terms", "/legal"]],
+  });
+
   return (
     <>
+      <JsonLd data={graph} />
       <PageHero
         kicker="Legal, privacy and terms"
         title="The rules the firm works by, stated in full."
         intro="This page covers confidentiality, conflicts, scope, data handling and the limits of what the firm promises. It is written to be read by a board member in a few minutes — the same standard the firm applies to everything else it publishes."
         img="/images/hero-legal.webp"
         alt="Bound documents and two fountain pens on a dark marble table"
+        meta={["Last reviewed December 2026", "NDA-first process", "No advertising cookies"]}
       />
 
       <section className="section">

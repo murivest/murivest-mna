@@ -3,7 +3,9 @@
 import type { Metadata } from "next";
 import PageHero from "../../components/page-hero";
 import { ContactFormSection } from "../../components/contact-form";
+import { JsonLd } from "../../components/jsonld";
 import { buildMetadata } from "../../lib/seo";
+import { pageGraph } from "../../lib/schema";
 import { LEGAL_NAME } from "../../lib/site";
 
 export const metadata: Metadata = buildMetadata({
@@ -40,14 +42,25 @@ export default async function ContactPage({
   const sp = await searchParams;
   const nativeSent = sp?.sent === "1"; // no-JS fallback returns here
 
+  const graph = pageGraph({
+    path: "/contact",
+    name: "Request a Confidential Board Diagnostic | Murivest M&A Co. Ltd",
+    description:
+      "A confidential diagnostic with a Murivest partner: where the clocks stand, which options remain open, what the next quarter should decide.",
+    type: "ContactPage",
+    trail: [["Contact", "/contact"]],
+  });
+
   return (
     <>
+      <JsonLd data={graph} />
       <PageHero
         kicker="Contact"
         title="Request a confidential board diagnostic."
         intro={`A working session with ${LEGAL_NAME}: where the clocks stand, which options remain open, and what the next quarter should decide. The form reaches a principal directly. NDA first; no documents required at this stage.`}
         img="/images/hero-engage.webp"
         alt="A quiet reception desk with a single lamp and a bound register"
+        meta={["Reply within one business day", "A partner reads every note", "No documents required"]}
       />
 
       {nativeSent ? (
@@ -82,7 +95,7 @@ export default async function ContactPage({
             ))}
           </dl>
           <p className="monitor-note reveal">
-            Prefer to arrive through counsel, auditors or a cross-border M&A network? The conflict check
+            Prefer to arrive through counsel, auditors or a cross-border M&amp;A network? The conflict check
             and the confidentiality sequence run the same. The rules are published on the{" "}
             <a href="/confidentiality">confidentiality, conflicts and scope</a> page.
           </p>

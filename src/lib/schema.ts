@@ -1,17 +1,16 @@
 /** Structured-data builders. One @graph per page, stable @id values, and
  *  every property matches text a visitor can see on the page. */
-import { CTA, LEGAL_NAME, POSITIONING } from "./site";
+import { CTA, LEGAL_NAME, POSITIONING, SITE } from "./site";
 import type { FaqItem } from "../content/home-faqs";
 import { STEPS } from "../content/steps";
 
 type Json = Record<string, unknown>;
 
-/** Set NEXT_PUBLIC_SITE_URL in the environment. If lib/site.ts already
- *  exports a site URL, import it here and delete this line. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com").replace(/\/+$/, "");
+/** Canonical site URL, shared with the sitemap and page metadata. */
+export const SITE_URL = SITE;
 
 /** Update when a page's substance changes. Feeds dateModified. */
-export const LAST_REVIEWED = "2026-12-20";
+export const LAST_REVIEWED = "2026-12-22";
 
 /** The entity definition. Use these words everywhere: schema, llms.txt,
  *  the /why-murivest page, LinkedIn and directory listings. */
@@ -152,7 +151,7 @@ export function serviceNodes(): Json[] {
   }));
 }
 
-export type PageType = "WebPage" | "CollectionPage" | "AboutPage" | "ContactPage";
+export type PageType = "WebPage" | "CollectionPage" | "AboutPage" | "ContactPage" | "Dataset";
 
 export function breadcrumbNode(path: string, trail: Array<[string, string]>): Json {
   const items: Array<[string, string]> = [["Home", "/"], ...trail];

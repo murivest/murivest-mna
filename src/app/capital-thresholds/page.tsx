@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import PageHero from "../../components/page-hero";
 import CapitalChart from "../../components/capital-chart";
 import CtaBand from "../../components/cta-band";
+import { JsonLd } from "../../components/jsonld";
 import { buildMetadata } from "../../lib/seo";
+import { pageGraph } from "../../lib/schema";
 import { CTA } from "../../lib/site";
 
 export const metadata: Metadata = buildMetadata({
@@ -69,16 +71,46 @@ const RUNNING: Array<[string, string]> = [
   ],
 ];
 
+const FAQS = [
+  {
+    q: "What is the Capital Threshold Monitor?",
+    a: "It is a quarterly board pack on minimum capital schedules, notification windows and consent sequencing for licensed institutions. It covers banks, mortgage finance companies, microfinance institutions, insurers and pension schemes.",
+  },
+  {
+    q: "Why do capital thresholds matter to a transaction?",
+    a: "A minimum capital deadline can force a board to raise equity, combine with another institution, divest assets or change licence class. The earlier the board reads the threshold, the more options remain available.",
+  },
+  {
+    q: "Is the monitor legal or regulatory advice?",
+    a: "No. It summarises public regulatory schedules for information. Thresholds can change and official publication can lag enactment. Confirm current requirements with counsel and the relevant regulator before acting.",
+  },
+];
+
 export default function CapitalThresholdsPage() {
+  const graph = pageGraph({
+    path: "/capital-thresholds",
+    name: "Capital Threshold Monitor | Murivest M&A Co. Ltd",
+    description:
+      "A quarterly read on capital thresholds, notification windows and regulatory sequencing for licensed institutions, including Kenya's phased bank capital path.",
+    type: "WebPage",
+    trail: [["Capital Threshold Monitor", "/capital-thresholds"]],
+    faqs: FAQS,
+  });
+
   return (
     <>
+      <JsonLd data={graph} />
       <PageHero
         kicker="Signature asset"
         title="The Capital Threshold Monitor."
         intro="A standing read on the clocks that decide balance-sheet strategy for licensed institutions: minimum capital schedules, notification windows, consent sequencing — and the options each deadline forces. Delivered quarterly as a board pack."
         img="/images/hero-research.webp"
         alt="Bound research papers beside a fountain pen on a dark library table"
-        ctas={[{ label: "Request a confidential board diagnostic", href: CTA.href }]}
+        meta={["Quarterly board pack", "Two pages · one chart · one decision list", "Shared under NDA"]}
+        ctas={[
+          { label: "Request a confidential board diagnostic", href: CTA.href },
+          { label: "See the M&A tracker", href: "/market-intelligence", ghost: true },
+        ]}
       />
 
       {/* What the monitor tracks */}
@@ -256,6 +288,29 @@ export default function CapitalThresholdsPage() {
             This page is information, not regulatory advice, and it promises no regulatory outcome.
             Confirm current requirements with counsel and the regulator before acting on any figure.
           </p>
+        </div>
+      </section>
+
+      <section className="section section--tint" id="faq" aria-labelledby="monitor-faq-title">
+        <div className="container">
+          <div className="grid">
+            <div className="col-main">
+              <p className="sec-kicker sec-kicker--bronze reveal">
+                <span className="kicker-rule kicker-rule--bronze" aria-hidden="true" /> Questions and answers
+              </p>
+              <h2 className="reveal" id="monitor-faq-title">Questions boards ask about the Monitor.</h2>
+            </div>
+            <div className="col-body">
+              <div className="faq">
+                {FAQS.map((f) => (
+                  <div className="faq-item reveal" key={f.q}>
+                    <h3>{f.q}</h3>
+                    <p>{f.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

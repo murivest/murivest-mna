@@ -1,82 +1,172 @@
-/** Research components: cards, topic index, article body renderer, foot band.
- *  Ported from the zero-dependency TSX layer to native React. */
+/** Research components: cards, topic index, article body renderer, TOC and
+ *  foot band. Ported from the zero-dependency TSX layer to native React. */
 import Link from "next/link";
 import type { Article, Block } from "../content/types";
 import type { TopicGroup } from "../content/topics";
+import { articleKind, KIND_LABEL } from "../content";
 
 /* ---- article imagery -------------------------------------------------------- */
 
 export const ARTICLE_IMG: Record<string, { src: string; w: number; h: number; alt: string }> = {
+  "ma-outlook-2027-boards": {
+    src: "/images/mid-skyline.webp", w: 1344, h: 768,
+    alt: "Institutional skyline in evening light, seen across water",
+  },
+  "ipo-market-2026-board-lessons": {
+    src: "/images/hero-insights.webp", w: 1344, h: 768,
+    alt: "Charts and a fountain pen on a dark desk under a bronze lamp",
+  },
+  "biggest-ma-deals-2026-completed": {
+    src: "/images/mid-atrium.webp", w: 1344, h: 768,
+    alt: "Bank atrium with a stone floor and a brass-railed staircase",
+  },
+  "how-to-sell-a-company-board-playbook": {
+    src: "/images/mid-signing.webp", w: 1344, h: 768,
+    alt: "Hands at a signing table over an open agreement",
+  },
+  "how-to-buy-a-company-csuite-guide": {
+    src: "/images/mid-term-sheets.webp", w: 1344, h: 768,
+    alt: "Stacked term sheets with a bronze paperweight on a dark desk",
+  },
+  "ai-mna-diligence-buying-technology": {
+    src: "/images/sector-technology.webp", w: 1152, h: 864,
+    alt: "Server aisle with status lights receding into depth",
+  },
+  "cross-border-ma-africa-regulatory-playbook": {
+    src: "/images/mid-industry.webp", w: 1344, h: 768,
+    alt: "Warehouse aisles with racked pallets receding into depth",
+  },
+  "valuation-multiples-board-guide": {
+    src: "/images/mid-research.webp", w: 1344, h: 768,
+    alt: "Open ledger pages with ruled columns and marginal annotations",
+  },
+  "first-100-days-post-merger-integration": {
+    src: "/images/hero-firm.webp", w: 1344, h: 768,
+    alt: "Executive boardroom with a long table and floor-to-ceiling windows",
+  },
+  "buy-side-vs-sell-side-ma": {
+    src: "/images/mid-glass.webp", w: 1344, h: 768,
+    alt: "Glass curtain-wall facade reflecting an overcast sky",
+  },
+  "family-business-succession-exit": {
+    src: "/images/mid-registry.webp", w: 1344, h: 768,
+    alt: "Leather-bound registry volumes on library shelving",
+  },
+  "ipo-vs-trade-sale-exit-route": {
+    src: "/images/hero-research.webp", w: 1344, h: 768,
+    alt: "Bound research papers beside a fountain pen on a dark library table",
+  },
   "buying-the-undervalued-company": {
     src: "/images/mid-signing.webp", w: 1344, h: 768,
-    alt: "A fountain pen resting on a signed agreement in a dark boardroom",
+    alt: "Hands at a signing table over an open agreement",
   },
   "capm-in-the-deal-room": {
     src: "/images/mid-skyline.webp", w: 1344, h: 768,
-    alt: "Glass towers at dusk seen from a high floor, warm window lights",
+    alt: "Institutional skyline in evening light, seen across water",
   },
   "tobins-q-and-the-timing-of-a-transaction": {
     src: "/images/mid-research.webp", w: 1344, h: 768,
-    alt: "Printed financial charts and a laptop on a dark desk under a lamp",
+    alt: "Open ledger pages with ruled columns and marginal annotations",
   },
   "venture-backed-exits-what-the-cycle-teaches": {
     src: "/images/mid-glass.webp", w: 1344, h: 768,
-    alt: "Geometry of a modern glass and steel facade at dusk",
+    alt: "Glass curtain-wall facade reflecting an overcast sky",
   },
   "joint-ventures-structure-before-the-signature": {
     src: "/images/mid-registry.webp", w: 1344, h: 768,
-    alt: "Bound agreements tied with ribbon and a brass document fastener on dark marble",
+    alt: "Leather-bound registry volumes on library shelving",
   },
   "diligence-that-prices-risk": {
     src: "/images/mid-term-sheets.webp", w: 1344, h: 768,
-    alt: "Bound reports and printed financial tables arranged on a dark desk beside a brass ruler",
+    alt: "Stacked term sheets with a bronze paperweight on a dark desk",
   },
   "the-clearance-ledger": {
     src: "/images/mid-industry.webp", w: 1344, h: 768,
-    alt: "Energy infrastructure at dusk, transmission lines and storage silos",
+    alt: "Warehouse aisles with racked pallets receding into depth",
   },
   "what-a-control-premium-actually-buys": {
-    src: "/images/mid-skyline.webp", w: 1344, h: 768,
-    alt: "Glass towers at dusk seen from a high floor, warm window lights",
+    src: "/images/mid-atrium.webp", w: 1344, h: 768,
+    alt: "Bank atrium with a stone floor and a brass-railed staircase",
   },
 };
 
+export function articleImage(article: Article) {
+  return (
+    ARTICLE_IMG[article.slug] ?? {
+      src: "/images/hero-insights.webp",
+      w: 1344,
+      h: 768,
+      alt: "Charts and a fountain pen on a dark desk under a bronze lamp",
+    }
+  );
+}
+
 /* ---- shared bits ------------------------------------------------------------- */
 
+export function slugify(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+export function articleSections(article: Article): Array<{ id: string; text: string }> {
+  return article.body
+    .filter((b): b is Extract<Block, { t: "h2" }> => b.t === "h2")
+    .map((b) => ({ id: b.id ?? slugify(b.text), text: b.text }));
+}
+
 export function MetaLine({ article }: { article: Article }) {
+  const kind = articleKind(article);
   return (
     <p className="research-meta reveal">
       <span className="chip">{article.category}</span>
+      <span className="meta-kind">{KIND_LABEL[kind]}</span>
       <time dateTime={article.date}>{article.dateDisplay}</time>
-      <span className="meta-sep">·</span>
+      <span className="meta-sep" aria-hidden="true">·</span>
       <span>{article.minutes} min read</span>
     </p>
   );
 }
 
-export function ResearchCard({ article, path }: { article: Article; path: string }) {
-  const img = ARTICLE_IMG[article.slug];
+export function ResearchCard({
+  article,
+  path,
+  featured = false,
+}: {
+  article: Article;
+  path: string;
+  featured?: boolean;
+}) {
+  const img = articleImage(article);
+  const kind = articleKind(article);
   return (
-    <article className="card research-card reveal">
-      {img ? (
-        <div className="card-img">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" />
-        </div>
-      ) : null}
-      <p className="research-meta">
-        <span className="chip">{article.category}</span>
-        <time dateTime={article.date}>{article.dateDisplay}</time>
-        <span className="meta-sep">·</span>
-        <span>{article.minutes} min read</span>
-      </p>
-      <h3>
-        <Link href={path}>{article.title}</Link>
-      </h3>
-      <p className="research-card-dek">{article.dek}</p>
-      <p className="research-more">
-        <Link href={path}>Read the paper →</Link>
-      </p>
+    <article className={`card research-card reveal${featured ? " research-card--featured" : ""}`}>
+      <Link href={path} className="card-img" tabIndex={-1} aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={img.src} alt="" width={img.w} height={img.h} loading="lazy" />
+      </Link>
+      <div className="research-card-body">
+        <p className="research-meta">
+          <span className="chip">{article.category}</span>
+          <span className="meta-kind">{KIND_LABEL[kind]}</span>
+        </p>
+        <h3>
+          <Link href={path}>{article.title}</Link>
+        </h3>
+        <p className="research-card-dek">{article.dek}</p>
+        <p className="research-card-foot">
+          <time dateTime={article.date}>{article.dateDisplay}</time>
+          <span className="meta-sep" aria-hidden="true">·</span>
+          <span>{article.minutes} min read</span>
+          <span className="research-more">
+            <Link href={path} aria-label={`Read ${article.title}`}>
+              Read <span aria-hidden="true">→</span>
+            </Link>
+          </span>
+        </p>
+      </div>
     </article>
   );
 }
@@ -131,7 +221,7 @@ function Formula({ b }: { b: Extract<Block, { t: "formula" }> }) {
 function TableBlock({ b }: { b: Extract<Block, { t: "table" }> }) {
   return (
     <figure className="article-table reveal">
-      <div className="table-scroll">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label={b.caption ?? "Data table"}>
         <table>
           <thead>
             <tr>
@@ -177,7 +267,7 @@ export function BlockView({ b }: { b: Block }) {
     case "rich":
       return <p className="reveal" dangerouslySetInnerHTML={{ __html: b.html }} />;
     case "h2":
-      return <h2 className="reveal" id={b.id}>{b.text}</h2>;
+      return <h2 className="reveal" id={b.id ?? slugify(b.text)}>{b.text}</h2>;
     case "h3":
       return <h3 className="reveal">{b.text}</h3>;
     case "ul":
@@ -193,12 +283,19 @@ export function BlockView({ b }: { b: Block }) {
           <p>{b.text}</p>
         </aside>
       );
+    case "quote":
+      return (
+        <blockquote className="pull-quote reveal">
+          <p>{b.text}</p>
+          {b.cite ? <cite>{b.cite}</cite> : null}
+        </blockquote>
+      );
     case "table":
       return <TableBlock b={b} />;
     case "refs":
       return (
         <div className="refs reveal">
-          <p className="refs-head">References</p>
+          <p className="refs-head">References and sources</p>
           <ol className="refs-list">
             {b.items.map((item, i) => (
               <li key={i}>{item}</li>
@@ -230,22 +327,26 @@ export function ResearchFoot() {
         <div className="grid">
           <div className="research-foot-copy">
             <p className="sec-kicker reveal">WHERE THIS ENTERS THE WORK</p>
-            <p className="reveal">These pages are research, not a service description. The work itself runs on four pages, and every engagement begins with a conversation.</p>
+            <p className="reveal">
+              These pages are research and market briefings, not a service description. The work runs on
+              four pages, and every engagement begins with a confidential conversation.
+            </p>
             <ul className="research-foot-links reveal">
               <li><Link href="/what-we-do">What we do</Link></li>
               <li><Link href="/process">Process</Link></li>
+              <li><Link href="/market-intelligence">Market Intelligence</Link></li>
               <li><Link href="/capital-thresholds">Capital Threshold Monitor</Link></li>
               <li><Link href="/sectors">Sectors</Link></li>
               <li><Link href="/why-murivest">Why Murivest</Link></li>
-              <li><Link href="/contact">Contact</Link></li>
+              <li><Link href="/contact">Request a diagnostic</Link></li>
             </ul>
           </div>
           <p className="research-disclaimer reveal">
             Murivest M&amp;A Co. Ltd publishes its research pages for information. They are not an
             offer, a solicitation, or a recommendation to buy or sell any security or business, and
-            they do not describe any service outside the scope stated on the{" "}
-            <Link href="/legal">legal page</Link>. The firm does not raise capital, does not place
-            equity, and does not invest.
+            they do not describe any client mandate. Market data is compiled from public sources and
+            may change. The firm does not raise capital, does not place equity, and does not invest.
+            See the <Link href="/legal">legal page</Link> for scope and terms.
           </p>
         </div>
       </div>
